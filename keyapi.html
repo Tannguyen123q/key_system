@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Key System</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .box {
+            background: rgba(0,0,0,0.65);
+            padding: 30px;
+            border-radius: 12px;
+            width: 420px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        select, input, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+        }
+
+        button {
+            background: #00c6ff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00e1ff;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            user-select: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Key Distribution System</h2>
+
+    <select id="keyType">
+        <option value="IOSVIP-day">IOS VIP - Day</option>
+        <option value="ESPVIP-hour">ESP VIP - Hour</option>
+    </select>
+
+    <input type="text" id="keyInput" placeholder="Random key hoặc nhập key">
+
+    <button onclick="randomKey()">Random Key</button>
+    <button onclick="checkKey()">Xác nhận</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    // ===== KEY GỐC =====
+    const keys = {
+        "IOSVIP-day": [
+            "IOSVIP-day-frXzQADLptineNou",
+            "IOSVIP-day-KbQGYkHdocOPLl9C",
+            "IOSVIP-day-s2hP7xykzdA4vTDP",
+            "IOSVIP-day-Eh3TOi3jp7YEIRyJ"
+        ],
+        "ESPVIP-hour": [
+            "ESPVIP-hour-Djj6c8fNOpntx6rv",
+            "ESPVIP-hour-B0X7Ygd07UBpVQ5R",
+            "ESPVIP-hour-vvNaVz4i9ydK55Nu",
+            "ESPVIP-hour-06MmS96yZ7DJtdw5"
+        ]
+    };
+
+    function randomKey() {
+        const type = document.getElementById("keyType").value;
+        const list = keys[type];
+
+        if (list.length === 0) {
+            showResult("✖ Đã hết key cho loại này", "#ff4d4d");
+            return;
+        }
+
+        const index = Math.floor(Math.random() * list.length);
+        const key = list[index];
+
+        // LOẠI KEY KHỎI HỆ THỐNG
+        list.splice(index, 1);
+
+        document.getElementById("keyInput").value = key;
+        showResult("✔ Key đã được cấp (không thể cấp lại)", "#00ff99");
+    }
+
+    function checkKey() {
+        const input = document.getElementById("keyInput").value.trim();
+
+        for (const type in keys) {
+            if (keys[type].includes(input)) {
+                showResult("✔ Key hợp lệ (" + type + ")", "#00ff99");
+                return;
+            }
+        }
+
+        showResult("✖ Key không tồn tại hoặc đã bị sử dụng", "#ff4d4d");
+    }
+
+    function showResult(text, color) {
+        const result = document.getElementById("result");
+        result.textContent = text;
+        result.style.color = color;
+    }
+
+    // ===== TUYẾT RƠI =====
+    function createSnow() {
+        const snow = document.createElement("div");
+        snow.className = "snow";
+        snow.textContent = "❄";
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.fontSize = Math.random() * 10 + 10 + "px";
+        snow.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.body.appendChild(snow);
+        setTimeout(() => snow.remove(), 5000);
+    }
+
+    setInterval(createSnow, 150);
+</script>
+
+</body>
+</html>
